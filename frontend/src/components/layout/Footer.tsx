@@ -43,6 +43,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/organization" className="transition hover:text-white">
+                  Organization
+                </Link>
+              </li>
+              <li>
                 <Link href="/dashboard" className="transition hover:text-white">
                   Dashboard
                 </Link>

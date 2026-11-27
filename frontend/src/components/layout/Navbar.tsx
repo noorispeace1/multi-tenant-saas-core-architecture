@@ -72,6 +72,14 @@ export function Navbar({ onRefresh }: { onRefresh?: () => void }) {
               Home
             </Link>
 
+            <Link
+              href="/organization"
+              onClick={() => setMobileOpen(false)}
+              className={navLinkClass('/organization')}
+            >
+              <Building2 className="h-4 w-4" />
+              Organization
+            </Link>
             {session && (
               <Link
                 href={isSuperAdmin ? '/admin' : '/dashboard'}
@@ -81,6 +89,11 @@ export function Navbar({ onRefresh }: { onRefresh?: () => void }) {
                 Dashboard
               </Link>
             )}
+
+            <Link href="/organization" className={navLinkClass('/organization')}>
+              <Building2 className="h-3.5 w-3.5" />
+              Organization
+            </Link>
           </nav>
         </div>
 
@@ -180,6 +193,14 @@ export function Navbar({ onRefresh }: { onRefresh?: () => void }) {
             <Link href="/" onClick={() => setMobileOpen(false)} className={navLinkClass('/')}>
               <Home className="h-4 w-4" />
               Home
+            </Link>
+            <Link
+              href="/organization"
+              onClick={() => setMobileOpen(false)}
+              className={navLinkClass('/organization')}
+            >
+              <Building2 className="h-4 w-4" />
+              Organization
             </Link>
             {session && (
               <>
