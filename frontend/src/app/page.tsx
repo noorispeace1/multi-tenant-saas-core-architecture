@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Crown, Gem, Rocket } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -11,7 +11,9 @@ const PLANS = [
   {
     slug: 'free',
     name: 'Free',
+    badge: 'Starter',
     price: '$0',
+    icon: Rocket,
     summary: 'For small teams getting started with an isolated workspace.',
     features: [
       'Projects workspace',
@@ -19,11 +21,22 @@ const PLANS = [
       'Email & Google authentication',
     ],
     featured: false,
+    topBar: 'bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-500',
+    cardClass:
+      'border-emerald-200/90 bg-gradient-to-b from-emerald-50/55 via-white to-white shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-500/12',
+    iconBg: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/25',
+    badgeClass: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80',
+    priceClass: 'text-emerald-700',
+    checkClass: 'bg-emerald-100/90 text-emerald-700',
+    buttonClass:
+      'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/20 hover:from-emerald-600 hover:to-teal-700',
   },
   {
     slug: 'pro',
     name: 'Pro',
+    badge: 'Popular',
     price: '$49',
+    icon: Crown,
     summary: 'For growing organizations that need analytics and team governance.',
     features: [
       'Everything in Free',
@@ -32,11 +45,22 @@ const PLANS = [
       'Instant plan feature updates',
     ],
     featured: true,
+    topBar: 'bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500',
+    cardClass:
+      'border-indigo-300 bg-gradient-to-b from-indigo-50/70 via-white to-white shadow-xl shadow-indigo-600/12 ring-1 ring-indigo-500/15 hover:shadow-2xl hover:shadow-indigo-600/20',
+    iconBg: 'bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/30',
+    badgeClass: 'bg-indigo-600 text-white shadow-xs',
+    priceClass: 'text-indigo-700',
+    checkClass: 'bg-indigo-100 text-indigo-700',
+    buttonClass:
+      'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/25 hover:from-indigo-700 hover:to-violet-700',
   },
   {
     slug: 'enterprise',
     name: 'Enterprise',
+    badge: 'Diamond',
     price: '$199',
+    icon: Gem,
     summary: 'For organizations requiring full auditability and developer tooling.',
     features: [
       'Everything in Pro',
@@ -45,6 +69,15 @@ const PLANS = [
       'Dedicated plan configuration',
     ],
     featured: false,
+    topBar: 'bg-gradient-to-r from-amber-400 via-orange-500 to-yellow-400',
+    cardClass:
+      'border-amber-200/90 bg-gradient-to-b from-amber-50/60 via-white to-white shadow-sm hover:border-amber-300 hover:shadow-xl hover:shadow-amber-500/15',
+    iconBg: 'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/30',
+    badgeClass: 'bg-amber-50 text-amber-700 ring-1 ring-amber-300/80',
+    priceClass: 'text-amber-700',
+    checkClass: 'bg-amber-100/90 text-amber-700',
+    buttonClass:
+      'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/25 hover:from-amber-600 hover:to-orange-700',
   },
 ];
 
@@ -212,76 +245,74 @@ export default function HomePage() {
             </div>
 
             <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {PLANS.map((plan) => (
-                <div
-                  key={plan.name}
-                  className={`relative flex flex-col justify-between overflow-hidden rounded-2xl bg-white transition duration-200 hover:-translate-y-0.5 ${
-                    plan.featured
-                      ? 'border border-slate-300 shadow-lg shadow-slate-900/8 ring-1 ring-slate-900/5'
-                      : 'border border-slate-200/90 shadow-xs hover:border-slate-300 hover:shadow-md'
-                  }`}
-                >
-                  {/* Subtle Top Accent Bar */}
+              {PLANS.map((plan) => {
+                const Icon = plan.icon;
+                return (
                   <div
-                    className={`h-1 w-full ${
-                      plan.featured
-                        ? 'bg-indigo-600'
-                        : 'bg-slate-100'
-                    }`}
-                  />
+                    key={plan.name}
+                    className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1.5 ${plan.cardClass}`}
+                  >
+                    {/* Vibrant Top Accent Bar */}
+                    <div className={`h-1.5 w-full ${plan.topBar}`} />
 
-                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-base font-bold text-slate-950">{plan.name}</h3>
-                        {plan.featured && (
-                          <span className="rounded-full bg-indigo-600 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white">
-                            Popular
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-                        {plan.summary}
-                      </p>
-
-                      <div className="mt-6 flex items-baseline gap-1.5">
-                        <span className="text-4xl font-bold tracking-tight text-slate-950">
-                          {plan.price}
-                        </span>
-                        <span className="text-xs font-medium text-slate-400">/ month</span>
-                      </div>
-
-                      <ul className="mt-6 space-y-3 border-t border-slate-100 pt-6 text-xs text-slate-600 sm:text-sm">
-                        {plan.features.map((f) => (
-                          <li key={f} className="flex items-center gap-2.5">
-                            <span
-                              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                                plan.featured
-                                  ? 'bg-indigo-50 text-indigo-600'
-                                  : 'bg-slate-100 text-slate-700'
-                              }`}
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            <div
+                              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${plan.iconBg}`}
                             >
-                              <Check className="h-3 w-3" />
-                            </span>
-                            <span>{f}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                              <Icon className="h-5 w-5" />
+                            </div>
+                            <div>
+                              <h3 className="text-base font-extrabold text-slate-950">
+                                {plan.name}
+                              </h3>
+                              <span
+                                className={`mt-1 inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wide ${plan.badgeClass}`}
+                              >
+                                {plan.badge}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
 
-                    <Link
-                      href={`/checkout?plan=${plan.slug}`}
-                      className={`mt-8 block rounded-xl py-3 text-center text-xs font-semibold transition sm:text-sm ${
-                        plan.featured
-                          ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20 hover:bg-indigo-700'
-                          : 'border border-slate-200 bg-white text-slate-900 hover:border-indigo-200 hover:bg-indigo-50/40 hover:text-indigo-700'
-                      }`}
-                    >
-                      Checkout
-                    </Link>
+                        <p className="mt-3.5 text-xs leading-relaxed text-slate-600">
+                          {plan.summary}
+                        </p>
+
+                        <div className="mt-6 flex items-baseline gap-1.5">
+                          <span className={`text-4xl font-extrabold tracking-tight ${plan.priceClass}`}>
+                            {plan.price}
+                          </span>
+                          <span className="text-xs font-medium text-slate-400">/ month</span>
+                        </div>
+
+                        <ul className="mt-6 space-y-3 border-t border-slate-200/70 pt-6 text-xs text-slate-700 sm:text-sm">
+                          {plan.features.map((f) => (
+                            <li key={f} className="flex items-center gap-2.5">
+                              <span
+                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${plan.checkClass}`}
+                              >
+                                <Check className="h-3 w-3" />
+                              </span>
+                              <span>{f}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <Link
+                        href={`/checkout?plan=${plan.slug}`}
+                        className={`mt-8 flex items-center justify-center gap-1.5 rounded-xl py-3 text-center text-xs font-semibold transition-all duration-200 active:scale-[0.99] sm:text-sm ${plan.buttonClass}`}
+                      >
+                        Checkout
+                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
