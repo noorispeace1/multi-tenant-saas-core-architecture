@@ -16,12 +16,10 @@ export interface ResolvedTenant {
   status: TenantStatus;
 }
 
-declare global {
-  namespace Express {
-    interface Request {
-      user?: AuthUser;
-      tenant?: ResolvedTenant;
-      tenantId?: string;
-    }
+declare module 'express-serve-static-core' {
+  interface Request {
+    user?: AuthUser;
+    tenant?: ResolvedTenant;
+    tenantId?: string;
   }
 }
