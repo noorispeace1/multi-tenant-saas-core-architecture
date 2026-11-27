@@ -150,6 +150,46 @@
             "method": "GET",
             "url": "{{frontendUrl}}/profile"
           }
+        },
+        {
+          "name": "Organization & Governance (/organization)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{frontendUrl}}/organization"
+          }
+        },
+        {
+          "name": "Checkout — Free Plan (/checkout?plan=free)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{frontendUrl}}/checkout?plan=free"
+          }
+        },
+        {
+          "name": "Checkout — Pro Plan (/checkout?plan=pro)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{frontendUrl}}/checkout?plan=pro"
+          }
+        },
+        {
+          "name": "Checkout — Enterprise Plan (/checkout?plan=enterprise)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{frontendUrl}}/checkout?plan=enterprise"
+          }
         }
       ]
     },
@@ -934,6 +974,74 @@
               }
             ],
             "url": "{{baseUrl}}/tenant/api-keys/{{apiKeyId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "12. Tenant — Billing & Checkout",
+      "item": [
+        {
+          "name": "Checkout / Upgrade Plan to Pro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planSlug\": \"pro\",\n  \"billingCycle\": \"monthly\",\n  \"billingEmail\": \"billing@acme.com\",\n  \"cardLast4\": \"4242\"\n}"
+            },
+            "url": "{{baseUrl}}/tenant/billing/checkout"
+          }
+        },
+        {
+          "name": "Checkout / Upgrade Plan to Enterprise",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planSlug\": \"enterprise\",\n  \"billingCycle\": \"yearly\",\n  \"billingEmail\": \"billing@acme.com\",\n  \"cardLast4\": \"4242\"\n}"
+            },
+            "url": "{{baseUrl}}/tenant/billing/checkout"
+          }
+        },
+        {
+          "name": "Checkout / Switch Plan to Free",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planSlug\": \"free\",\n  \"billingCycle\": \"monthly\",\n  \"billingEmail\": \"billing@acme.com\"\n}"
+            },
+            "url": "{{baseUrl}}/tenant/billing/checkout"
           }
         }
       ]
