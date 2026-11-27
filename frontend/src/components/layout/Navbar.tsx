@@ -72,14 +72,6 @@ export function Navbar({ onRefresh }: { onRefresh?: () => void }) {
               Home
             </Link>
 
-            <Link
-              href="/organization"
-              onClick={() => setMobileOpen(false)}
-              className={navLinkClass('/organization')}
-            >
-              <Building2 className="h-4 w-4" />
-              Organization
-            </Link>
             {session && (
               <Link
                 href={isSuperAdmin ? '/admin' : '/dashboard'}
