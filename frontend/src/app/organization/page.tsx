@@ -145,7 +145,7 @@ export default function OrganizationPage() {
 
       <main className="flex-1">
         {/* Organization Hero Banner */}
-        <section className="relative overflow-hidden border-b border-indigo-100/80 bg-gradient-to-br from-indigo-50/70 via-white to-sky-50/60">
+        <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
           {/* Subtle Ambient Glows */}
           <div className="animate-float-slow pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-indigo-300/20 blur-3xl" />
           <div
@@ -268,7 +268,7 @@ export default function OrganizationPage() {
         </section>
 
         {/* Organization Features Provisioned on Creation */}
-        <section className="border-b border-slate-200/80 bg-slate-50/60 py-14 sm:py-16">
+        <section className="border-b border-slate-200/70 bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="animate-fade-up flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-xl">
@@ -392,7 +392,7 @@ export default function OrganizationPage() {
                   <div
                     key={item.title}
                     style={{ animationDelay: `${idx * 80}ms` }}
-                    className={`animate-fade-up group rounded-2xl border border-slate-200/90 bg-gradient-to-b from-slate-50/60 to-white p-6 transition-all duration-250 hover:-translate-y-1 hover:shadow-lg ${item.cardAccent}`}
+                    className={`animate-fade-up group rounded-2xl border border-slate-200/90 bg-white p-6 transition-all duration-250 hover:-translate-y-1 hover:shadow-lg ${item.cardAccent}`}
                   >
                     <div className="flex items-center justify-between">
                       <div
@@ -417,7 +417,7 @@ export default function OrganizationPage() {
         </section>
 
         {/* Rules, Regulations & Governance Charter */}
-        <section className="bg-gradient-to-b from-slate-50/70 to-indigo-50/30 py-14 sm:py-16">
+        <section className="bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="animate-fade-up flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-xl">

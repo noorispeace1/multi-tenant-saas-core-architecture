@@ -23,7 +23,7 @@ const PLANS = [
     featured: false,
     topBar: 'bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-500',
     cardClass:
-      'border-emerald-200/90 bg-gradient-to-b from-emerald-50/55 via-white to-white shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-500/12',
+      'border-emerald-200/90 bg-white shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-500/12',
     iconBg: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/25',
     badgeClass: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80',
     priceClass: 'text-emerald-700',
@@ -47,7 +47,7 @@ const PLANS = [
     featured: true,
     topBar: 'bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500',
     cardClass:
-      'border-indigo-300 bg-gradient-to-b from-indigo-50/70 via-white to-white shadow-xl shadow-indigo-600/12 ring-1 ring-indigo-500/15 hover:shadow-2xl hover:shadow-indigo-600/20',
+      'border-indigo-300 bg-white shadow-xl shadow-indigo-600/12 ring-1 ring-indigo-500/15 hover:shadow-2xl hover:shadow-indigo-600/20',
     iconBg: 'bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/30',
     badgeClass: 'bg-indigo-600 text-white shadow-xs',
     priceClass: 'text-indigo-700',
@@ -71,7 +71,7 @@ const PLANS = [
     featured: false,
     topBar: 'bg-gradient-to-r from-amber-400 via-orange-500 to-yellow-400',
     cardClass:
-      'border-amber-200/90 bg-gradient-to-b from-amber-50/60 via-white to-white shadow-sm hover:border-amber-300 hover:shadow-xl hover:shadow-amber-500/15',
+      'border-amber-200/90 bg-white shadow-sm hover:border-amber-300 hover:shadow-xl hover:shadow-amber-500/15',
     iconBg: 'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/30',
     badgeClass: 'bg-amber-50 text-amber-700 ring-1 ring-amber-300/80',
     priceClass: 'text-amber-700',
@@ -229,7 +229,7 @@ export default function HomePage() {
         </section>
 
         {/* Clean & Cohesive Pricing Section */}
-        <section className="bg-slate-50/80 py-14 sm:py-20">
+        <section className="bg-white py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">
