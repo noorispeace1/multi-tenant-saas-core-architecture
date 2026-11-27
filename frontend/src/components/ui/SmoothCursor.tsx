@@ -3,9 +3,8 @@
 import { useEffect, useRef } from 'react';
 
 export function SmoothCursor() {
-  const glowRef = useRef<HTMLDivElement | null>(null);
-  const ringRef = useRef<HTMLDivElement | null>(null);
-  const dotRef = useRef<HTMLDivElement | null>(null);
+  const pointerRef = useRef<HTMLDivElement | null>(null);
+  const auraRef = useRef<HTMLDivElement | null>(null);
   const rippleRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -15,18 +14,19 @@ export function SmoothCursor() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!finePointer || reducedMotion) return;
 
-    const glow = glowRef.current;
-    const ring = ringRef.current;
-    const dot = dotRef.current;
+    const pointer = pointerRef.current;
+    const aura = auraRef.current;
     const ripple = rippleRef.current;
-    if (!glow || !ring || !dot || !ripple) return;
+    if (!pointer || !aura || !ripple) return;
+
+    document.documentElement.classList.add('custom-cursor-active');
 
     let mouseX = -100;
     let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
-    let glowX = -100;
-    let glowY = -100;
+    let curX = -100;
+    let curY = -100;
+    let auraX = -100;
+    let auraY = -100;
     let visible = false;
     let hovered = false;
     let pressed = false;
@@ -35,96 +35,81 @@ export function SmoothCursor() {
     const interactiveSelector =
       'a, button, [role="button"], input, select, textarea, label, summary';
 
-    const updateStyle = () => {
+    const updateState = () => {
       const op = visible ? '1' : '0';
-      glow.style.opacity = op;
-      ring.style.opacity = op;
-      dot.style.opacity = op;
+      pointer.style.opacity = op;
+      aura.style.opacity = op;
 
-      const scale = pressed ? 0.78 : hovered ? 1.32 : 1;
-      ring.dataset.scale = String(scale);
-      ring.style.width = hovered ? '42px' : '32px';
-      ring.style.height = hovered ? '42px' : '32px';
-      ring.style.borderColor = hovered
-        ? 'rgba(16, 185, 129, 0.85)'
-        : 'rgba(99, 102, 241, 0.55)';
-      ring.style.backgroundColor = hovered
-        ? 'rgba(16, 185, 129, 0.10)'
-        : 'rgba(99, 102, 241, 0.04)';
-      ring.style.boxShadow = hovered
-        ? '0 0 22px rgba(16, 185, 129, 0.30), inset 0 0 10px rgba(16, 185, 129, 0.14)'
-        : '0 0 16px rgba(99, 102, 241, 0.18)';
+      const scale = pressed ? 0.86 : hovered ? 1.14 : 1;
+      const rotate = pressed ? -8 : hovered ? -4 : 0;
+      pointer.dataset.scale = String(scale);
+      pointer.dataset.rotate = String(rotate);
+      pointer.dataset.hover = hovered ? 'true' : 'false';
 
-      glow.style.background = hovered
+      aura.style.background = hovered
         ? 'radial-gradient(circle, rgba(16,185,129,0.28) 0%, rgba(16,185,129,0) 70%)'
-        : 'radial-gradient(circle, rgba(99,102,241,0.22) 0%, rgba(139,92,246,0) 70%)';
-
-      dot.style.background = hovered
-        ? 'linear-gradient(135deg, #10b981, #14b8a6)'
-        : 'linear-gradient(135deg, #4f46e5, #7c3aed)';
-      dot.style.boxShadow = hovered
-        ? '0 0 12px rgba(16, 185, 129, 0.65)'
-        : '0 0 10px rgba(79, 70, 229, 0.55)';
+        : 'radial-gradient(circle, rgba(79,70,229,0.22) 0%, rgba(79,70,229,0) 70%)';
     };
 
     const onMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       if (!visible) {
-        ringX = mouseX;
-        ringY = mouseY;
-        glowX = mouseX;
-        glowY = mouseY;
+        curX = mouseX;
+        curY = mouseY;
+        auraX = mouseX;
+        auraY = mouseY;
         visible = true;
-        updateStyle();
+        updateState();
       }
-      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(${pressed ? 0.8 : 1})`;
 
       const target = e.target as HTMLElement | null;
       const isInteractive = Boolean(target?.closest(interactiveSelector));
       if (isInteractive !== hovered) {
         hovered = isInteractive;
-        updateStyle();
+        updateState();
       }
     };
 
     const onMouseDown = (e: MouseEvent) => {
       pressed = true;
-      updateStyle();
+      updateState();
 
-      // Trigger subtle expanding click ripple
       ripple.style.transition = 'none';
-      ripple.style.opacity = '0.75';
+      ripple.style.opacity = '0.7';
       ripple.style.borderColor = hovered
         ? 'rgba(16, 185, 129, 0.85)'
-        : 'rgba(99, 102, 241, 0.75)';
-      ripple.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%) scale(0.5)`;
-      // Force layout for restart
+        : 'rgba(79, 70, 229, 0.75)';
+      ripple.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%) scale(0.35)`;
       void ripple.offsetWidth;
-      ripple.style.transition = 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease-out';
+      ripple.style.transition =
+        'transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease-out';
       ripple.style.opacity = '0';
-      ripple.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%) scale(2.2)`;
+      ripple.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%) scale(1.9)`;
     };
 
     const onMouseUp = () => {
       pressed = false;
-      updateStyle();
+      updateState();
     };
 
     const onMouseLeave = () => {
       visible = false;
-      updateStyle();
+      updateState();
     };
 
     const tick = () => {
-      ringX += (mouseX - ringX) * 0.17;
-      ringY += (mouseY - ringY) * 0.17;
-      glowX += (mouseX - glowX) * 0.1;
-      glowY += (mouseY - glowY) * 0.1;
+      // Responsive smooth glide for the mouse pointer arrow
+      curX += (mouseX - curX) * 0.42;
+      curY += (mouseY - curY) * 0.42;
+      auraX += (mouseX - auraX) * 0.14;
+      auraY += (mouseY - auraY) * 0.14;
 
-      const scale = ring.dataset.scale || '1';
-      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${scale})`;
-      glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
+      const scale = pointer.dataset.scale || '1';
+      const rotate = pointer.dataset.rotate || '0';
+      pointer.style.transform = `translate3d(${curX}px, ${curY}px, 0) scale(${scale}) rotate(${rotate}deg)`;
+      aura.style.transform = `translate3d(${auraX}px, ${auraY}px, 0) translate(-50%, -50%)`;
+
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -135,6 +120,7 @@ export function SmoothCursor() {
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
+      document.documentElement.classList.remove('custom-cursor-active');
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mousedown', onMouseDown);
@@ -145,34 +131,61 @@ export function SmoothCursor() {
 
   return (
     <>
-      {/* Ambient Soft Aura */}
+      {/* Subtle Ambient Aura behind mouse */}
       <div
-        ref={glowRef}
+        ref={auraRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9997] hidden h-16 w-16 rounded-full opacity-0 blur-md transition-opacity duration-300 md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9997] hidden h-12 w-12 rounded-full opacity-0 blur-md transition-opacity duration-200 md:block"
         style={{ willChange: 'transform' }}
       />
-      {/* Frosted Luminous Ring */}
-      <div
-        ref={ringRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9998] hidden rounded-full border-[1.5px] opacity-0 backdrop-blur-[0.5px] transition-[width,height,border-color,background-color,box-shadow,opacity] duration-200 ease-out md:block"
-        style={{ width: '32px', height: '32px', willChange: 'transform' }}
-      />
+
       {/* Click Pulse Ripple */}
       <div
         ref={rippleRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9998] hidden h-7 w-7 rounded-full border-[1.5px] opacity-0 md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9998] hidden h-6 w-6 rounded-full border-[1.5px] opacity-0 md:block"
         style={{ willChange: 'transform, opacity' }}
       />
-      {/* Precision Jewel Center Dot */}
+
+      {/* Sleek Mouse Pointer Arrow SVG */}
       <div
-        ref={dotRef}
+        ref={pointerRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] hidden h-2 w-2 rounded-full opacity-0 ring-2 ring-white/90 transition-[background,box-shadow,opacity] duration-150 md:block"
-        style={{ willChange: 'transform' }}
-      />
+        className="group pointer-events-none fixed left-0 top-0 z-[9999] hidden opacity-0 transition-opacity duration-150 md:block"
+        style={{
+          transformOrigin: 'top left',
+          willChange: 'transform',
+          filter: 'drop-shadow(0 3px 6px rgba(15, 23, 42, 0.28))',
+        }}
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="-ml-[2px] -mt-[2px]"
+        >
+          <defs>
+            <linearGradient id="mouseGradDefault" x1="2" y1="2" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#4f46e5" />
+              <stop offset="100%" stopColor="#7c3aed" />
+            </linearGradient>
+            <linearGradient id="mouseGradHover" x1="2" y1="2" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#10b981" />
+              <stop offset="100%" stopColor="#0d9488" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M4.2 2.8L19.6 10.6C20.5 11.05 20.38 12.37 19.4 12.66L13.15 14.5L10.35 20.35C9.92 21.25 8.6 21.12 8.35 20.15L3.1 4.1C2.86 3.22 3.38 2.38 4.2 2.8Z"
+            fill="url(#mouseGradDefault)"
+            stroke="#ffffff"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+            className="transition-all duration-150 group-data-[hover=true]:fill-[url(#mouseGradHover)]"
+          />
+        </svg>
+      </div>
     </>
   );
 }

@@ -145,7 +145,7 @@ export default function OrganizationPage() {
 
       <main className="flex-1">
         {/* Organization Hero Banner */}
-        <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
+        <section className="relative overflow-hidden bg-white">
           {/* Subtle Ambient Glows */}
           <div className="animate-float-slow pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-indigo-300/20 blur-3xl" />
           <div
@@ -268,7 +268,7 @@ export default function OrganizationPage() {
         </section>
 
         {/* Organization Features Provisioned on Creation */}
-        <section className="border-b border-slate-200/70 bg-white py-14 sm:py-16">
+        <section className="bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="animate-fade-up flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-xl">
@@ -371,7 +371,7 @@ export default function OrganizationPage() {
         </section>
 
         {/* Champions, Trophies & Awards Section */}
-        <section className="border-b border-slate-200/80 bg-white py-14 sm:py-16">
+        <section className="bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="animate-fade-up max-w-xl">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-600">

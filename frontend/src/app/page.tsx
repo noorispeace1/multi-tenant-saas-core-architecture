@@ -92,7 +92,7 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* Editorial Hero Section */}
-        <section className="border-b border-slate-200/80 bg-white">
+        <section className="bg-white">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
             {isLoading ? (
               <div className="flex flex-col items-center justify-center gap-3 py-20">
