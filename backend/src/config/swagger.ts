@@ -1,5 +1,11 @@
 import { env } from './env';
 
+const vercelOrigin = process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : `http://localhost:${env.PORT}`;
+
+const primaryBaseUrl = process.env.PUBLIC_API_URL || `${vercelOrigin}${env.API_PREFIX}`;
+
 export const swaggerSpec = {
   openapi: '3.0.3',
   info: {
@@ -10,8 +16,8 @@ export const swaggerSpec = {
   },
   servers: [
     {
-      url: `http://localhost:${env.PORT}${env.API_PREFIX}`,
-      description: 'Local Development Server',
+      url: primaryBaseUrl,
+      description: process.env.VERCEL_URL ? 'Production Server (Vercel)' : 'Local Development Server',
     },
   ],
   tags: [

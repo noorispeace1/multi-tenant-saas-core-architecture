@@ -43,11 +43,22 @@ app.get('/health', (_req, res) => {
   });
 });
 
-// Interactive Swagger / OpenAPI Documentation
+// Interactive Swagger / OpenAPI Documentation (CDN assets ensure rendering on Vercel Serverless)
+const SWAGGER_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14';
 app.get('/api-docs.json', (_req, res) => {
   res.status(200).json(swaggerSpec);
 });
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use(
+  '/api-docs',
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    customCssUrl: `${SWAGGER_CDN}/swagger-ui.min.css`,
+    customJs: [
+      `${SWAGGER_CDN}/swagger-ui-bundle.min.js`,
+      `${SWAGGER_CDN}/swagger-ui-standalone-preset.min.js`,
+    ],
+  })
+);
 
 // Versioned REST API
 app.use(env.API_PREFIX, apiRouter);
