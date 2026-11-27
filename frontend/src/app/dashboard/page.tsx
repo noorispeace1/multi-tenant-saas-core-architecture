@@ -545,7 +545,7 @@ export default function DashboardPage() {
               </div>
             ) : loadingTab ? (
               <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-12 text-xs font-medium text-slate-500 shadow-xs">
-                <Spinner size="md" />
+                <Spinner branded />
                 <span>Loading {currentNav.label}...</span>
               </div>
             ) : activeTab === 'projects' ? (

@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { Spinner } from '@/components/ui/Spinner';
 
 const PLANS = [
   {
@@ -58,7 +59,10 @@ export default function HomePage() {
         <section className="border-b border-slate-200/80 bg-white">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
             {isLoading ? (
-              <div className="py-16 text-center text-sm text-slate-400">Loading...</div>
+              <div className="flex flex-col items-center justify-center gap-3 py-20">
+                <Spinner branded />
+                <span className="text-xs font-medium text-slate-400">Loading workspace...</span>
+              </div>
             ) : (
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 {/* Left Editorial Copy */}
