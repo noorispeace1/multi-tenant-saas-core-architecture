@@ -1,61 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import {
-  Activity,
-  ArrowRight,
-  ArrowUpRight,
-  BarChart3,
-  Check,
-  FolderKanban,
-  Key,
-  Lock,
-  ShieldCheck,
-  Users,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-
-const CAPABILITIES = [
-  {
-    key: 'projects',
-    name: 'Projects Workspace',
-    desc: 'Organize deliverables, track progress, and manage updates inside your private organization boundary.',
-    icon: FolderKanban,
-  },
-  {
-    key: 'analytics',
-    name: 'Operational Analytics',
-    desc: 'Monitor workspace activity, completion velocity, and team utilization in real time.',
-    icon: BarChart3,
-  },
-  {
-    key: 'team_management',
-    name: 'Team & Permissions',
-    desc: 'Invite colleagues, separate administrator and member roles, and govern access cleanly.',
-    icon: Users,
-  },
-  {
-    key: 'audit_logs',
-    name: 'Compliance Audit Log',
-    desc: 'Every workspace mutation is recorded chronologically for security review and accountability.',
-    icon: Activity,
-  },
-  {
-    key: 'api_keys',
-    name: 'Programmatic API Keys',
-    desc: 'Issue hashed production keys for external integrations and revoke credentials instantaneously.',
-    icon: Key,
-  },
-  {
-    key: 'isolation',
-    name: 'Strict Tenant Isolation',
-    desc: 'Every database query and request header is verified so organizational records never cross boundaries.',
-    icon: ShieldCheck,
-    alwaysActive: true,
-  },
-];
 
 const PLANS = [
   {
@@ -96,7 +45,7 @@ const PLANS = [
 ];
 
 export default function HomePage() {
-  const { session, isLoading, hasFeature } = useAuth();
+  const { session, isLoading } = useAuth();
   const isSuperAdmin = session?.user.role === 'SUPER_ADMIN';
   const dashboardHref = isSuperAdmin ? '/admin' : '/dashboard';
 
@@ -236,61 +185,6 @@ export default function HomePage() {
                 </div>
               </div>
             )}
-          </div>
-        </section>
-
-        {/* Clean Hairline Grid Capabilities Section */}
-        <section className="border-b border-slate-200/80 bg-slate-50/60 py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
-                Capabilities
-              </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-slate-950 sm:text-3xl">
-                Modular architecture designed for scale.
-              </h2>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
-              {CAPABILITIES.map((cap) => {
-                const Icon = cap.icon;
-                const unlocked = cap.alwaysActive || !session || hasFeature(cap.key);
-
-                return (
-                  <Link
-                    key={cap.key}
-                    href={session ? dashboardHref : '/login'}
-                    className="group flex flex-col justify-between bg-white p-6 transition hover:bg-slate-50/80 sm:p-7"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 transition group-hover:border-slate-300 group-hover:bg-white">
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        {session && !unlocked && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400">
-                            <Lock className="h-3 w-3" />
-                            Locked
-                          </span>
-                        )}
-                      </div>
-
-                      <h3 className="mt-5 text-sm font-semibold text-slate-950 sm:text-base">
-                        {cap.name}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
-                        {cap.desc}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 inline-flex items-center gap-1 text-xs font-semibold text-slate-900 opacity-70 transition group-hover:opacity-100">
-                      <span>{session ? 'Open in Dashboard' : 'Learn more'}</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
           </div>
         </section>
 
