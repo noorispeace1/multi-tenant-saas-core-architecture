@@ -5,6 +5,7 @@ import { Role } from '../../types/enums';
 import { prisma } from '../../config/database';
 import { env } from '../../config/env';
 import { AppError } from '../../utils/AppError';
+import { recordAuditLog } from '../../utils/auditLog';
 import {
   hashToken,
   signAccessToken,
@@ -123,6 +124,15 @@ export const authService = {
     }
 
     const tokens = await issueTokens(user);
+    if (user.tenantId) {
+      await recordAuditLog({
+        tenantId: user.tenantId,
+        userId: user.id,
+        action: 'USER_LOGIN',
+        resource: 'Auth',
+        metadata: { method: 'password', email: user.email },
+      });
+    }
     const session = await buildSessionPayload(user.id);
 
     return { ...session, ...tokens };
@@ -185,6 +195,15 @@ export const authService = {
       }
 
       const tokens = await issueTokens(user);
+      if (user.tenantId) {
+        await recordAuditLog({
+          tenantId: user.tenantId,
+          userId: user.id,
+          action: 'USER_LOGIN',
+          resource: 'Auth',
+          metadata: { method: 'google', email: user.email },
+        });
+      }
       const session = await buildSessionPayload(user.id);
       return { ...session, ...tokens, isNewUser: false };
     }

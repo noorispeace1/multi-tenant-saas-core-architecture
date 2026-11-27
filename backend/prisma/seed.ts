@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import { PrismaClient } from '@prisma/client';
 import { Role } from '../src/types/enums';
@@ -215,6 +216,51 @@ async function main() {
         createdById: starterAdmin.id,
         name: 'MVP Launch Checklist',
         description: 'Initial product launch milestones for Starter Labs.',
+      },
+    });
+  }
+
+  // 8. Seed Sample Audit Logs (strictly isolated per tenant)
+  const existingAuditLogs = await prisma.auditLog.count({ where: { tenantId: acmeTenant.id } });
+  if (existingAuditLogs === 0) {
+    await prisma.auditLog.createMany({
+      data: [
+        {
+          tenantId: acmeTenant.id,
+          userId: acmeAdmin.id,
+          action: 'TENANT_INITIALIZED',
+          resource: 'Tenant',
+          metadata: JSON.stringify({ plan: 'pro', slug: 'acme-corp' }),
+        },
+        {
+          tenantId: acmeTenant.id,
+          userId: acmeAdmin.id,
+          action: 'PROJECT_CREATED',
+          resource: 'Project',
+          metadata: JSON.stringify({ name: 'Acme Core Billing Revamp' }),
+        },
+        {
+          tenantId: starterTenant.id,
+          userId: starterAdmin.id,
+          action: 'PROJECT_CREATED',
+          resource: 'Project',
+          metadata: JSON.stringify({ name: 'MVP Launch Checklist' }),
+        },
+      ],
+    });
+  }
+
+  // 9. Seed Sample API Key (hashed with SHA-256)
+  const existingApiKeys = await prisma.apiKey.count({ where: { tenantId: acmeTenant.id } });
+  if (existingApiKeys === 0) {
+    const sampleRawKey = 'sk_live_acme_demo_key_9f8e7d6c5b4a3210';
+    await prisma.apiKey.create({
+      data: {
+        tenantId: acmeTenant.id,
+        name: 'Acme Production Webhook Key',
+        keyPrefix: sampleRawKey.slice(0, 14),
+        keyHash: crypto.createHash('sha256').update(sampleRawKey).digest('hex'),
+        isActive: true,
       },
     });
   }

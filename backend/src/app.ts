@@ -33,6 +33,21 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
+// Root API Info
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    service: 'Softlligence Multi-Tenant SaaS Core API',
+    status: 'running',
+    endpoints: {
+      health: '/health',
+      docs: '/api-docs',
+      openapi: '/api-docs.json',
+      apiBase: env.API_PREFIX,
+    },
+  });
+});
+
 // Health Check
 app.get('/health', (_req, res) => {
   res.status(200).json({
