@@ -28,6 +28,30 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
+const SESSION_CACHE_KEY = 'saas_session_cache';
+
+function readCachedSession(): AuthSession | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(SESSION_CACHE_KEY);
+    return raw ? (JSON.parse(raw) as AuthSession) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedSession(data: AuthSession | null) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (data) {
+      localStorage.setItem(SESSION_CACHE_KEY, JSON.stringify(data));
+    } else {
+      localStorage.removeItem(SESSION_CACHE_KEY);
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
@@ -42,23 +66,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.removeItem(TENANT_SLUG_STORAGE_KEY);
     }
 
-    setSession({
+    const nextSession: AuthSession = {
       user: payload.user,
       tenant: payload.tenant,
       enabledFeatures: payload.enabledFeatures,
-    });
+    };
+    writeCachedSession(nextSession);
+    setSession(nextSession);
   }, []);
 
   const refreshSession = useCallback(async () => {
     const token = typeof window !== 'undefined' ? localStorage.getItem(TOKEN_STORAGE_KEY) : null;
     if (!token) {
+      writeCachedSession(null);
       setSession(null);
       setIsLoading(false);
       return;
     }
 
+    // Instant stale-while-revalidate hydration for 0ms perceived load
+    const cached = readCachedSession();
+    if (cached) {
+      setSession(cached);
+      setIsLoading(false);
+    }
+
     try {
       const { data } = await api.get<ApiResponse<AuthSession>>('/auth/me');
+      writeCachedSession(data.data);
       setSession(data.data);
       if (data.data.tenant?.slug) {
         localStorage.setItem(TENANT_SLUG_STORAGE_KEY, data.data.tenant.slug);
@@ -66,6 +101,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         localStorage.removeItem(TENANT_SLUG_STORAGE_KEY);
       }
     } catch {
+      writeCachedSession(null);
       setSession(null);
     } finally {
       setIsLoading(false);
@@ -110,6 +146,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.removeItem(TOKEN_STORAGE_KEY);
     localStorage.removeItem(REFRESH_STORAGE_KEY);
     localStorage.removeItem(TENANT_SLUG_STORAGE_KEY);
+    writeCachedSession(null);
     setSession(null);
   }, []);
 
