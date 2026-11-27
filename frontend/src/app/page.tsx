@@ -9,6 +9,7 @@ import { Spinner } from '@/components/ui/Spinner';
 
 const PLANS = [
   {
+    slug: 'free',
     name: 'Free',
     price: '$0',
     summary: 'For small teams getting started with an isolated workspace.',
@@ -20,6 +21,7 @@ const PLANS = [
     featured: false,
   },
   {
+    slug: 'pro',
     name: 'Pro',
     price: '$49',
     summary: 'For growing organizations that need analytics and team governance.',
@@ -32,6 +34,7 @@ const PLANS = [
     featured: true,
   },
   {
+    slug: 'enterprise',
     name: 'Enterprise',
     price: '$199',
     summary: 'For organizations requiring full auditability and developer tooling.',
@@ -267,14 +270,14 @@ export default function HomePage() {
                     </div>
 
                     <Link
-                      href={session ? dashboardHref : '/register'}
+                      href={`/checkout?plan=${plan.slug}`}
                       className={`mt-8 block rounded-xl py-3 text-center text-xs font-semibold transition sm:text-sm ${
                         plan.featured
                           ? 'bg-slate-950 text-white shadow-xs hover:bg-slate-800'
                           : 'border border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-50'
                       }`}
                     >
-                      {session ? 'Open Dashboard' : `Get Started with ${plan.name}`}
+                      Checkout
                     </Link>
                   </div>
                 </div>

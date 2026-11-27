@@ -9,6 +9,7 @@ import { analyticsRoutes } from '../modules/analytics/analytics.routes';
 import { auditLogRoutes } from '../modules/audit-logs/audit-logs.routes';
 import { apiKeyRoutes } from '../modules/api-keys/api-keys.routes';
 import { teamRoutes } from '../modules/team/team.routes';
+import { billingRoutes } from '../modules/billing/billing.routes';
 
 const router = Router();
 
@@ -27,5 +28,6 @@ router.use('/tenant/analytics', analyticsRoutes);
 router.use('/tenant/audit-logs', auditLogRoutes);
 router.use('/tenant/api-keys', apiKeyRoutes);
 router.use('/tenant/team', teamRoutes);
+router.use('/tenant/billing', billingRoutes);
 
 export const apiRouter = router;
