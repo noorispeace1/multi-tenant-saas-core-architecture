@@ -1,4 +1,4 @@
-import './types/express';
+import type {} from './types/express';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
