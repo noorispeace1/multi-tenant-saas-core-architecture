@@ -1,0 +1,942 @@
+{
+  "info": {
+    "_postman_id": "softlligence-all-apis-v1",
+    "name": "Softlligence — Live Production (All Frontend & Backend Routes)",
+    "description": "Complete live production Postman Collection pointing to https://softlligence-saas-api.vercel.app/api/v1 and https://softlligence-saas-app.vercel.app. Just Import and run Login first!",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "frontendUrl",
+      "value": "https://softlligence-saas-app.vercel.app",
+      "type": "string"
+    },
+    {
+      "key": "serverUrl",
+      "value": "https://softlligence-saas-api.vercel.app",
+      "type": "string"
+    },
+    {
+      "key": "baseUrl",
+      "value": "https://softlligence-saas-api.vercel.app/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tenantSlug",
+      "value": "acme-corp",
+      "type": "string"
+    },
+    {
+      "key": "planId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "featureId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tenantId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "projectId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "apiKeyId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "00. Live Frontend Pages (Vercel)",
+      "item": [
+        {
+          "name": "Home Page (/)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{frontendUrl}}/"
+          }
+        },
+        {
+          "name": "Sign In (/login)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{frontendUrl}}/login"
+          }
+        },
+        {
+          "name": "User Register (/signup)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{frontendUrl}}/signup"
+          }
+        },
+        {
+          "name": "Create Organization (/register)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{frontendUrl}}/register"
+          }
+        },
+        {
+          "name": "Tenant Dashboard (/dashboard)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{frontendUrl}}/dashboard"
+          }
+        },
+        {
+          "name": "Super Admin Dashboard (/admin)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{frontendUrl}}/admin"
+          }
+        },
+        {
+          "name": "Profile Settings (/profile)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{frontendUrl}}/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "01. Health & OpenAPI Docs",
+      "item": [
+        {
+          "name": "Root API Info (/)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{serverUrl}}/"
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{serverUrl}}/health"
+          }
+        },
+        {
+          "name": "OpenAPI 3.0 JSON Spec",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{serverUrl}}/api-docs.json"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Authentication",
+      "item": [
+        {
+          "name": "Login — Super Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', json.data.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"superadmin@softlligence.tech\",\n  \"password\": \"SuperAdmin@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login — Acme Corp Admin (Pro Plan)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', json.data.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.refreshToken);",
+                  "  if (json.data.tenant?.slug) pm.collectionVariables.set('tenantSlug', json.data.tenant.slug);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@acme.com\",\n  \"password\": \"Tenant@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login — Starter Labs Admin (Free Plan)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', json.data.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.refreshToken);",
+                  "  if (json.data.tenant?.slug) pm.collectionVariables.set('tenantSlug', json.data.tenant.slug);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@starterlabs.io\",\n  \"password\": \"Tenant@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Google OAuth 2.0 Sign In / Sign Up",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"credential\": \"<GOOGLE_ID_TOKEN>\",\n  \"organizationName\": \"My Workspace\",\n  \"planSlug\": \"free\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/google"
+          }
+        },
+        {
+          "name": "List Active Organizations (Public)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/tenants"
+          }
+        },
+        {
+          "name": "Register User (Join Org or Personal Workspace)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"New Member\",\n  \"email\": \"member@example.com\",\n  \"password\": \"Password@123\",\n  \"tenantSlug\": \"acme-corp\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Create Organization (Register Tenant + Admin)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organizationName\": \"Nova Dynamics\",\n  \"organizationSlug\": \"nova-dynamics\",\n  \"fullName\": \"Jane Doe\",\n  \"email\": \"admin@novadynamics.com\",\n  \"password\": \"Password@123\",\n  \"planSlug\": \"pro\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register-tenant"
+          }
+        },
+        {
+          "name": "Get Current Session (/auth/me)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Refresh Access Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', json.data.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/refresh"
+          }
+        },
+        {
+          "name": "Logout (Revoke Refresh Token)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Profile",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/profile"
+          }
+        },
+        {
+          "name": "Update Profile (Name, Email, Bio, Phone, Avatar)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Alice Johnson\",\n  \"jobTitle\": \"Engineering Lead\",\n  \"phone\": \"+880 1700-000000\",\n  \"bio\": \"Building multi-tenant SaaS platforms.\"\n}"
+            },
+            "url": "{{baseUrl}}/profile"
+          }
+        },
+        {
+          "name": "Remove Profile Picture",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/profile/avatar"
+          }
+        },
+        {
+          "name": "Delete My Account",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Super Admin — Plans & Features",
+      "item": [
+        {
+          "name": "List All Plans & Feature Matrix",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.[0]) {",
+                  "  pm.collectionVariables.set('planId', json.data[0].id);",
+                  "  if (json.data[0].features?.[0]) {",
+                  "    pm.collectionVariables.set('featureId', json.data[0].features[0].featureId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/plans"
+          }
+        },
+        {
+          "name": "List All Platform Features",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/plans/features"
+          }
+        },
+        {
+          "name": "Create Subscription Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Scale\",\n  \"slug\": \"scale\",\n  \"description\": \"High-volume enterprise teams\",\n  \"priceMonthly\": 9900\n}"
+            },
+            "url": "{{baseUrl}}/admin/plans"
+          }
+        },
+        {
+          "name": "Toggle Feature ON / OFF for Plan",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isEnabled\": true\n}"
+            },
+            "url": "{{baseUrl}}/admin/plans/{{planId}}/features/{{featureId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Super Admin — Tenants",
+      "item": [
+        {
+          "name": "List All Tenants",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.[0]?.id) pm.collectionVariables.set('tenantId', json.data[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/tenants"
+          }
+        },
+        {
+          "name": "Create Tenant + Initial Tenant Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Orbit Systems\",\n  \"slug\": \"orbit-systems\",\n  \"planId\": \"{{planId}}\",\n  \"adminFullName\": \"Orbit Admin\",\n  \"adminEmail\": \"admin@orbitsystems.io\",\n  \"adminPassword\": \"Orbit@1234\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/tenants"
+          }
+        },
+        {
+          "name": "Update Tenant (Plan / Approve / Ban)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/tenants/{{tenantId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06. Super Admin — Users & Admins",
+      "item": [
+        {
+          "name": "List All Users & Admins",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.[0]?.id) pm.collectionVariables.set('userId', json.data[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/users"
+          }
+        },
+        {
+          "name": "Create Super Admin or Tenant Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Co-Admin\",\n  \"email\": \"coadmin@softlligence.tech\",\n  \"password\": \"Admin@1234\",\n  \"role\": \"SUPER_ADMIN\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/users"
+          }
+        },
+        {
+          "name": "Approve or Ban User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": true\n}"
+            },
+            "url": "{{baseUrl}}/admin/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/admin/users/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07. Tenant — Projects (Feature: projects)",
+      "item": [
+        {
+          "name": "List Tenant Projects",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.[0]?.id) pm.collectionVariables.set('projectId', json.data[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "url": "{{baseUrl}}/tenant/projects"
+          }
+        },
+        {
+          "name": "Create Project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.id) pm.collectionVariables.set('projectId', json.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Q4 Platform Launch\",\n  \"description\": \"Tenant-isolated launch checklist\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/tenant/projects"
+          }
+        },
+        {
+          "name": "Get Single Project (Cross-Tenant IDOR Protected)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "url": "{{baseUrl}}/tenant/projects/{{projectId}}"
+          }
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Q4 Platform Launch (Updated)\",\n  \"status\": \"COMPLETED\"\n}"
+            },
+            "url": "{{baseUrl}}/tenant/projects/{{projectId}}"
+          }
+        },
+        {
+          "name": "Delete Project (Tenant Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "url": "{{baseUrl}}/tenant/projects/{{projectId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "08. Tenant — Analytics (Feature: analytics)",
+      "item": [
+        {
+          "name": "Get Tenant Analytics KPIs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "url": "{{baseUrl}}/tenant/analytics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "09. Tenant — Team (Feature: team_management)",
+      "item": [
+        {
+          "name": "List Tenant Team Members",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "url": "{{baseUrl}}/tenant/team"
+          }
+        },
+        {
+          "name": "Add Team Member (Tenant Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Dana Member\",\n  \"email\": \"dana@acme.com\",\n  \"password\": \"Tenant@123\",\n  \"role\": \"TENANT_USER\"\n}"
+            },
+            "url": "{{baseUrl}}/tenant/team"
+          }
+        },
+        {
+          "name": "Update Team Member Role / Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"TENANT_ADMIN\",\n  \"isActive\": true\n}"
+            },
+            "url": "{{baseUrl}}/tenant/team/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Tenant — Audit Logs (Feature: audit_logs)",
+      "item": [
+        {
+          "name": "List Tenant Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "url": "{{baseUrl}}/tenant/audit-logs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. Tenant — API Keys (Feature: api_keys)",
+      "item": [
+        {
+          "name": "List Tenant API Keys",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "url": "{{baseUrl}}/tenant/api-keys"
+          }
+        },
+        {
+          "name": "Generate Tenant API Key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.id) pm.collectionVariables.set('apiKeyId', json.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Production Webhook Key\"\n}"
+            },
+            "url": "{{baseUrl}}/tenant/api-keys"
+          }
+        },
+        {
+          "name": "Revoke Tenant API Key",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Tenant-Slug",
+                "value": "{{tenantSlug}}"
+              }
+            ],
+            "url": "{{baseUrl}}/tenant/api-keys/{{apiKeyId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
