@@ -125,7 +125,7 @@ export default function OrganizationPage() {
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">
                   Organization &amp; Governance
                 </p>
                 <h1 className="mt-2.5 text-3xl font-bold tracking-[-0.03em] text-slate-950 sm:text-5xl">
@@ -140,14 +140,14 @@ export default function OrganizationPage() {
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <Link
                     href="/register"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-6 py-3 text-xs font-semibold text-white transition hover:bg-slate-800 sm:w-auto sm:text-sm"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-xs font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 sm:w-auto sm:text-sm"
                   >
                     Create New Organization
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href={session ? (isSuperAdmin ? '/admin' : '/checkout?plan=pro') : '/login'}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-xs font-semibold text-slate-800 transition hover:bg-slate-50 sm:w-auto sm:text-sm"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-xs font-semibold text-slate-800 transition hover:border-indigo-200 hover:bg-indigo-50/40 hover:text-indigo-700 sm:w-auto sm:text-sm"
                   >
                     {session ? (isSuperAdmin ? 'Manage Tenants' : 'Upgrade Plan') : 'Sign In'}
                   </Link>
@@ -159,7 +159,7 @@ export default function OrganizationPage() {
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
                   <div className="flex items-center justify-between border-b border-slate-200/80 pb-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-950 text-white">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm shadow-indigo-600/20">
                         <Building2 className="h-5 w-5" />
                       </div>
                       <div>
@@ -240,7 +240,7 @@ export default function OrganizationPage() {
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-800">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-100 bg-indigo-50 text-indigo-600">
                           <Icon className="h-4 w-4" />
                         </div>
                         {session && (
@@ -276,7 +276,7 @@ export default function OrganizationPage() {
               <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-800">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-100 bg-indigo-50 text-indigo-600">
                       <Globe2 className="h-4 w-4" />
                     </div>
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
@@ -361,7 +361,7 @@ export default function OrganizationPage() {
                   key={rule.number}
                   className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-950 font-mono text-xs font-bold text-white">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 font-mono text-xs font-bold text-white shadow-xs">
                     {rule.number}
                   </div>
                   <div>
@@ -389,7 +389,7 @@ export default function OrganizationPage() {
               </div>
               <Link
                 href="/register"
-                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800 sm:w-auto"
+                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 sm:w-auto"
               >
                 Create Organization
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -70,7 +70,7 @@ export default function HomePage() {
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 {/* Left Editorial Copy */}
                 <div className="lg:col-span-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">
                     {session
                       ? isSuperAdmin
                         ? 'Softlligence Cloud'
@@ -96,7 +96,7 @@ export default function HomePage() {
                     {session ? (
                       <Link
                         href={dashboardHref}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-800 sm:w-auto"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 sm:w-auto"
                       >
                         Open Dashboard
                         <ArrowRight className="h-4 w-4" />
@@ -105,14 +105,14 @@ export default function HomePage() {
                       <>
                         <Link
                           href="/register"
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-800 sm:w-auto"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 sm:w-auto"
                         >
                           Create Organization
                           <ArrowRight className="h-4 w-4" />
                         </Link>
                         <Link
                           href="/login"
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 sm:w-auto"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 transition hover:border-indigo-200 hover:bg-indigo-50/40 hover:text-indigo-700 sm:w-auto"
                         >
                           Sign In
                         </Link>
@@ -199,7 +199,7 @@ export default function HomePage() {
         <section className="bg-slate-50/80 py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">
                 Pricing
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-slate-950 sm:text-3xl">
@@ -225,7 +225,7 @@ export default function HomePage() {
                   <div
                     className={`h-1 w-full ${
                       plan.featured
-                        ? 'bg-gradient-to-r from-slate-900 via-indigo-600 to-slate-900'
+                        ? 'bg-indigo-600'
                         : 'bg-slate-100'
                     }`}
                   />
@@ -235,7 +235,7 @@ export default function HomePage() {
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-base font-bold text-slate-950">{plan.name}</h3>
                         {plan.featured && (
-                          <span className="rounded-full bg-slate-950 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white">
+                          <span className="rounded-full bg-indigo-600 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white">
                             Popular
                           </span>
                         )}
@@ -273,8 +273,8 @@ export default function HomePage() {
                       href={`/checkout?plan=${plan.slug}`}
                       className={`mt-8 block rounded-xl py-3 text-center text-xs font-semibold transition sm:text-sm ${
                         plan.featured
-                          ? 'bg-slate-950 text-white shadow-xs hover:bg-slate-800'
-                          : 'border border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-50'
+                          ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20 hover:bg-indigo-700'
+                          : 'border border-slate-200 bg-white text-slate-900 hover:border-indigo-200 hover:bg-indigo-50/40 hover:text-indigo-700'
                       }`}
                     >
                       Checkout

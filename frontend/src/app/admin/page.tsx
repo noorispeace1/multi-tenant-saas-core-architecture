@@ -276,7 +276,7 @@ export default function SuperAdminPage() {
         {/* Header & Tab Switcher */}
         <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">
               Platform Governance
             </p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
@@ -298,7 +298,7 @@ export default function SuperAdminPage() {
                 onClick={() => setTab(id)}
                 className={`inline-flex flex-1 shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition lg:flex-none ${
                   tab === id
-                    ? 'bg-slate-950 text-white'
+                    ? 'bg-indigo-600 text-white shadow-xs'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
@@ -363,7 +363,7 @@ export default function SuperAdminPage() {
             <div className="flex justify-end">
               <button
                 onClick={() => setShowPlanForm((v) => !v)}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 sm:w-auto"
               >
                 <Plus className="h-3.5 w-3.5" />
                 New Subscription Plan
@@ -405,7 +405,7 @@ export default function SuperAdminPage() {
                 />
                 <button
                   type="submit"
-                  className="rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                  className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
                 >
                   Save Plan
                 </button>
@@ -456,7 +456,7 @@ export default function SuperAdminPage() {
                             }
                             aria-label={`Toggle ${feat.name} for ${plan.name}`}
                             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
-                              feat.isEnabled ? 'bg-slate-950' : 'bg-slate-200'
+                              feat.isEnabled ? 'bg-indigo-600' : 'bg-slate-200'
                             } ${busy ? 'opacity-50' : ''}`}
                           >
                             <span
@@ -479,7 +479,7 @@ export default function SuperAdminPage() {
             <div className="flex justify-end">
               <button
                 onClick={() => setShowTenantForm((v) => !v)}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 sm:w-auto"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Create Tenant Organization
@@ -549,7 +549,7 @@ export default function SuperAdminPage() {
                   />
                   <button
                     type="submit"
-                    className="shrink-0 rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                    className="shrink-0 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
                   >
                     Create
                   </button>
@@ -634,7 +634,7 @@ export default function SuperAdminPage() {
             <div className="flex justify-end">
               <button
                 onClick={() => setShowUserForm((v) => !v)}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 sm:w-auto"
               >
                 <UserPlus className="h-3.5 w-3.5" />
                 Create Admin / User
@@ -704,7 +704,7 @@ export default function SuperAdminPage() {
                 )}
                 <button
                   type="submit"
-                  className="rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                  className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
                 >
                   Create Account
                 </button>
