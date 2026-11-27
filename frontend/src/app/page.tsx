@@ -192,84 +192,91 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Refined Editorial Pricing Section */}
-        <section className="bg-white py-14 sm:py-20">
+        {/* Clean & Cohesive Pricing Section */}
+        <section className="bg-slate-50/80 py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="max-w-xl">
+            <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
                 Pricing
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-slate-950 sm:text-3xl">
-                Transparent plans for every stage.
+                Simple plans for every organization
               </h2>
+              <p className="mt-2.5 text-sm text-slate-500">
+                Start free and unlock analytics, team roles, audit logs, and developer keys as you
+                scale.
+              </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
               {PLANS.map((plan) => (
                 <div
                   key={plan.name}
-                  className={`flex flex-col justify-between rounded-2xl border p-6 sm:p-8 ${
+                  className={`relative flex flex-col justify-between overflow-hidden rounded-2xl bg-white transition duration-200 hover:-translate-y-0.5 ${
                     plan.featured
-                      ? 'border-slate-950 bg-slate-950 text-white'
-                      : 'border-slate-200 bg-white text-slate-900'
+                      ? 'border border-slate-300 shadow-lg shadow-slate-900/8 ring-1 ring-slate-900/5'
+                      : 'border border-slate-200/90 shadow-xs hover:border-slate-300 hover:shadow-md'
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-base font-semibold">{plan.name}</h3>
-                      {plan.featured && (
-                        <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white">
-                          Recommended
-                        </span>
-                      )}
-                    </div>
-                    <p
-                      className={`mt-2 text-xs leading-relaxed ${
-                        plan.featured ? 'text-slate-300' : 'text-slate-500'
-                      }`}
-                    >
-                      {plan.summary}
-                    </p>
-
-                    <div className="mt-6 flex items-baseline gap-1">
-                      <span className="text-4xl font-bold tracking-tight">{plan.price}</span>
-                      <span
-                        className={`text-xs ${plan.featured ? 'text-slate-400' : 'text-slate-500'}`}
-                      >
-                        / month
-                      </span>
-                    </div>
-
-                    <ul
-                      className={`mt-6 space-y-3 border-t pt-6 text-xs sm:text-sm ${
-                        plan.featured
-                          ? 'border-white/10 text-slate-200'
-                          : 'border-slate-100 text-slate-600'
-                      }`}
-                    >
-                      {plan.features.map((f) => (
-                        <li key={f} className="flex items-center gap-2.5">
-                          <Check
-                            className={`h-4 w-4 shrink-0 ${
-                              plan.featured ? 'text-emerald-400' : 'text-slate-900'
-                            }`}
-                          />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Link
-                    href={session ? dashboardHref : '/register'}
-                    className={`mt-8 block rounded-xl py-3 text-center text-xs font-semibold transition sm:text-sm ${
+                  {/* Subtle Top Accent Bar */}
+                  <div
+                    className={`h-1 w-full ${
                       plan.featured
-                        ? 'bg-white text-slate-950 hover:bg-slate-100'
-                        : 'border border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100'
+                        ? 'bg-gradient-to-r from-slate-900 via-indigo-600 to-slate-900'
+                        : 'bg-slate-100'
                     }`}
-                  >
-                    {session ? 'Open Dashboard' : `Start with ${plan.name}`}
-                  </Link>
+                  />
+
+                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-base font-bold text-slate-950">{plan.name}</h3>
+                        {plan.featured && (
+                          <span className="rounded-full bg-slate-950 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white">
+                            Popular
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                        {plan.summary}
+                      </p>
+
+                      <div className="mt-6 flex items-baseline gap-1.5">
+                        <span className="text-4xl font-bold tracking-tight text-slate-950">
+                          {plan.price}
+                        </span>
+                        <span className="text-xs font-medium text-slate-400">/ month</span>
+                      </div>
+
+                      <ul className="mt-6 space-y-3 border-t border-slate-100 pt-6 text-xs text-slate-600 sm:text-sm">
+                        {plan.features.map((f) => (
+                          <li key={f} className="flex items-center gap-2.5">
+                            <span
+                              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                                plan.featured
+                                  ? 'bg-indigo-50 text-indigo-600'
+                                  : 'bg-slate-100 text-slate-700'
+                              }`}
+                            >
+                              <Check className="h-3 w-3" />
+                            </span>
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Link
+                      href={session ? dashboardHref : '/register'}
+                      className={`mt-8 block rounded-xl py-3 text-center text-xs font-semibold transition sm:text-sm ${
+                        plan.featured
+                          ? 'bg-slate-950 text-white shadow-xs hover:bg-slate-800'
+                          : 'border border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-50'
+                      }`}
+                    >
+                      {session ? 'Open Dashboard' : `Get Started with ${plan.name}`}
+                    </Link>
+                  </div>
                 </div>
               ))}
             </div>
