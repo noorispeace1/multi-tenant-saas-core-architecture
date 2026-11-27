@@ -18,6 +18,7 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { FullPageLoader, Spinner } from '@/components/ui/Spinner';
 import type { ApiResponse } from '@/types/auth';
 
 interface ProfileData {
@@ -249,11 +250,7 @@ export default function ProfilePage() {
   };
 
   if (isLoading || !session) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
-        Loading Profile...
-      </div>
-    );
+    return <FullPageLoader label="Loading Profile..." />;
   }
 
   const initials = (form.fullName || session.user.fullName)
@@ -294,8 +291,9 @@ export default function ProfilePage() {
         )}
 
         {loadingProfile ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500">
-            Loading profile details...
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-12 text-xs font-medium text-slate-500">
+            <Spinner size="md" />
+            <span>Loading profile details...</span>
           </div>
         ) : (
           <div className="space-y-6">

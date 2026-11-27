@@ -27,6 +27,7 @@ import { useAuth } from '@/context/AuthContext';
 import { api } from '@/lib/api';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { FullPageLoader, Spinner } from '@/components/ui/Spinner';
 import type { ApiResponse } from '@/types/auth';
 import type {
   AnalyticsData,
@@ -315,11 +316,7 @@ export default function DashboardPage() {
   };
 
   if (isLoading || !session) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
-        Loading Dashboard...
-      </div>
-    );
+    return <FullPageLoader label="Loading Dashboard..." />;
   }
 
   const currentNav = NAV_ITEMS.find((n) => n.key === activeTab)!;
@@ -547,8 +544,9 @@ export default function DashboardPage() {
                 )}
               </div>
             ) : loadingTab ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500 shadow-xs">
-                Loading {currentNav.label}...
+              <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-12 text-xs font-medium text-slate-500 shadow-xs">
+                <Spinner size="md" />
+                <span>Loading {currentNav.label}...</span>
               </div>
             ) : activeTab === 'projects' ? (
               <div className="space-y-5">

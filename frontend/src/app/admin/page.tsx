@@ -17,6 +17,7 @@ import { useAuth } from '@/context/AuthContext';
 import { api } from '@/lib/api';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { FullPageLoader, Spinner } from '@/components/ui/Spinner';
 import type { ApiResponse } from '@/types/auth';
 import type { AdminTenant, AdminUser, SubscriptionPlan } from '@/types/saas';
 
@@ -260,11 +261,7 @@ export default function SuperAdminPage() {
   };
 
   if (isLoading || !session) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
-        Loading Dashboard...
-      </div>
-    );
+    return <FullPageLoader label="Loading Admin Dashboard..." />;
   }
 
   const bannedCount =
@@ -356,8 +353,9 @@ export default function SuperAdminPage() {
         )}
 
         {loadingData ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500">
-            Loading platform data...
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-12 text-xs font-medium text-slate-500">
+            <Spinner size="md" />
+            <span>Loading platform data...</span>
           </div>
         ) : tab === 'plans' ? (
           /* PLANS & FEATURE MATRIX */
