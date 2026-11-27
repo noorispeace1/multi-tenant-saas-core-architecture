@@ -80,26 +80,26 @@ export function Navbar({ onRefresh }: { onRefresh?: () => void }) {
             : 'border-b border-slate-200/80 bg-white/90 backdrop-blur-md'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
           {/* Brand */}
-          <div className="flex items-center gap-7">
-            <Link href="/" className="group flex items-center gap-2.5">
+          <div className="flex min-w-0 items-center gap-4 lg:gap-7">
+            <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-2.5">
               <BrandLogo
                 size="sm"
                 className="transition-transform duration-200 group-hover:scale-105"
               />
               <div className="leading-tight">
                 <div
-                  className={`text-sm font-bold tracking-tight transition-colors ${
+                  className={`text-xs font-bold tracking-tight transition-colors sm:text-sm ${
                     scrolled
                       ? 'text-slate-950 group-hover:text-indigo-600'
                       : 'text-slate-900'
                   }`}
                 >
-                  Softlligence Cloud
+                  Softlligence<span className="hidden sm:inline"> Cloud</span>
                 </div>
                 <div
-                  className={`text-[10px] font-semibold transition-colors ${
+                  className={`hidden text-[10px] font-semibold transition-colors sm:block ${
                     scrolled ? 'text-indigo-600/85' : 'text-slate-400'
                   }`}
                 >
@@ -252,18 +252,110 @@ export function Navbar({ onRefresh }: { onRefresh?: () => void }) {
             )}
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileOpen((v) => !v)}
-            className={`inline-flex items-center justify-center rounded-lg p-2 transition md:hidden ${
-              scrolled
-                ? 'text-slate-900 hover:text-indigo-600'
-                : 'border border-slate-200 text-slate-600'
-            }`}
-            aria-label="Toggle Menu"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          {/* Mobile Compact Actions + Menu Button */}
+          <div className="flex items-center gap-1.5 md:hidden">
+            {session ? (
+              <>
+                <Link
+                  href="/profile"
+                  title="View & edit profile"
+                  className={`flex items-center gap-1.5 transition-all duration-200 ${
+                    scrolled
+                      ? 'px-1 py-1 text-slate-900'
+                      : pathname === '/profile'
+                        ? 'rounded-xl border border-indigo-300 bg-indigo-50/80 px-2 py-1'
+                        : 'rounded-xl border border-slate-200 bg-slate-50/90 px-2 py-1'
+                  }`}
+                >
+                  {session.user.avatarUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={session.user.avatarUrl}
+                      alt={session.user.fullName}
+                      className="h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-indigo-200"
+                    />
+                  ) : (
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-bold text-white">
+                      {initials}
+                    </div>
+                  )}
+                  <div className="min-w-0 leading-tight">
+                    <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-900">
+                      <span className="max-w-[78px] truncate sm:max-w-[120px]">
+                        {session.user.fullName.split(' ')[0]}
+                      </span>
+                      <span
+                        className={`shrink-0 text-[9px] font-bold ${
+                          scrolled
+                            ? session.tenant
+                              ? 'text-indigo-600'
+                              : 'text-amber-600'
+                            : session.tenant
+                              ? 'rounded-full bg-indigo-100 px-1.5 py-0.5 text-indigo-700'
+                              : 'rounded-full bg-amber-100 px-1.5 py-0.5 text-amber-800'
+                        }`}
+                      >
+                        {session.tenant ? session.tenant.plan.name : 'ADMIN'}
+                      </span>
+                    </div>
+                    <div className="max-w-[115px] truncate text-[9px] font-medium text-slate-500">
+                      {session.tenant ? session.tenant.name : session.user.email}
+                    </div>
+                  </div>
+                </Link>
+
+                <button
+                  onClick={handleRefresh}
+                  title="Sync latest permissions & plan features"
+                  aria-label="Sync session"
+                  className={`inline-flex items-center justify-center rounded-lg p-1.5 transition ${
+                    scrolled
+                      ? 'text-slate-700 hover:text-indigo-600'
+                      : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                </button>
+
+                <button
+                  onClick={handleLogout}
+                  title="Logout"
+                  aria-label="Logout"
+                  className={`inline-flex items-center justify-center rounded-lg p-1.5 transition ${
+                    scrolled
+                      ? 'text-rose-600 hover:text-rose-700'
+                      : 'bg-slate-900 text-white hover:bg-slate-800'
+                  }`}
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                </button>
+              </>
+            ) : (
+              <Link
+                href="/login"
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                  scrolled
+                    ? 'text-indigo-600'
+                    : 'bg-indigo-600 text-white'
+                }`}
+              >
+                <LogIn className="h-3.5 w-3.5" />
+                <span>Sign In</span>
+              </Link>
+            )}
+
+            <button
+              onClick={() => setMobileOpen((v) => !v)}
+              className={`inline-flex items-center justify-center rounded-lg p-1.5 transition ${
+                scrolled
+                  ? 'text-slate-900 hover:text-indigo-600'
+                  : 'border border-slate-200 bg-white text-slate-600'
+              }`}
+              aria-label="Toggle Menu"
+            >
+              {mobileOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Dropdown */}
