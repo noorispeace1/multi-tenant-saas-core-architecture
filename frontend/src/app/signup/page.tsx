@@ -131,151 +131,151 @@ export default function SignUpPage() {
           <div className="overflow-hidden rounded-3xl border border-emerald-200/90 bg-gradient-to-b from-emerald-50/95 via-white to-green-50/85 shadow-2xl shadow-emerald-600/15 ring-1 ring-emerald-300/50 backdrop-blur-md">
             <div className="h-1.5 w-full bg-gradient-to-r from-emerald-400 via-green-500 to-teal-400" />
             <div className="p-6 sm:p-8">
-            <div className="mb-6">
-              <div className="mb-5 flex items-center gap-3 border-b border-emerald-100 pb-4">
-                <BrandLogo size="md" />
-                <div className="leading-tight">
-                  <div className="text-base font-bold tracking-tight text-slate-950">
-                    Softlligence Cloud
+              <div className="mb-6">
+                <div className="mb-5 flex items-center gap-3 border-b border-emerald-100 pb-4">
+                  <BrandLogo size="md" />
+                  <div className="leading-tight">
+                    <div className="text-base font-bold tracking-tight text-slate-950">
+                      Softlligence Cloud
+                    </div>
+                    <div className="text-[11px] font-semibold text-emerald-600">
+                      Trusted Enterprise SaaS · Since 2018
+                    </div>
                   </div>
-                  <div className="text-[11px] font-semibold text-emerald-600">
-                    Trusted Enterprise SaaS · Since 2018
+                </div>
+                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+                  Join the Organization
+                </h1>
+                <p className="mt-1.5 text-sm text-slate-600">
+                  Register as a member or start your own personal workspace.
+                </p>
+              </div>
+
+              {error && (
+                <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+                  {error}
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                    Full Name
+                  </label>
+                  <div className="relative">
+                    <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
+                    <input
+                      required
+                      value={form.fullName}
+                      onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                      placeholder="John Doe"
+                      className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-3.5 text-sm outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+                    />
                   </div>
                 </div>
-              </div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
-                Join the Organization
-              </h1>
-              <p className="mt-1.5 text-sm text-slate-600">
-                Register as a member or start your own personal workspace.
-              </p>
-            </div>
 
-            {error && (
-              <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
-                {error}
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                  Full Name
-                </label>
-                <div className="relative">
-                  <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
-                  <input
-                    required
-                    value={form.fullName}
-                    onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                    placeholder="John Doe"
-                    className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-3.5 text-sm outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
-                  />
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
+                    <input
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      placeholder="you@example.com"
+                      className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-3.5 text-sm outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
-                  <input
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="you@example.com"
-                    className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-3.5 text-sm outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
-                  />
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                    Join Organization <span className="font-normal text-slate-400">(optional)</span>
+                  </label>
+                  <div className="relative">
+                    <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
+                    <select
+                      value={form.tenantSlug}
+                      onChange={(e) => setForm({ ...form, tenantSlug: e.target.value })}
+                      className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-3.5 text-sm text-slate-800 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+                    >
+                      <option value="">Create my personal workspace</option>
+                      {tenants.map((t) => (
+                        <option key={t.slug} value={t.slug}>
+                          Join {t.name} ({t.slug})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                  Join Organization <span className="font-normal text-slate-400">(optional)</span>
-                </label>
-                <div className="relative">
-                  <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
-                  <select
-                    value={form.tenantSlug}
-                    onChange={(e) => setForm({ ...form, tenantSlug: e.target.value })}
-                    className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-3.5 text-sm text-slate-800 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
-                  >
-                    <option value="">Create my personal workspace</option>
-                    {tenants.map((t) => (
-                      <option key={t.slug} value={t.slug}>
-                        Join {t.name} ({t.slug})
-                      </option>
-                    ))}
-                  </select>
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                    Password (min 8 chars)
+                  </label>
+                  <div className="relative">
+                    <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      minLength={8}
+                      value={form.password}
+                      onChange={(e) => setForm({ ...form, password: e.target.value })}
+                      placeholder="••••••••"
+                      className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-10 text-sm outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((v) => !v)}
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-600"
+                      aria-label="Toggle password visibility"
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
                 </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:from-emerald-600 hover:to-green-700 disabled:opacity-60"
+                >
+                  {submitting ? 'Creating Account...' : 'Register'}
+                  {!submitting && <ArrowRight className="h-4 w-4" />}
+                </button>
+              </form>
+
+              <div className="my-5 flex items-center gap-3">
+                <div className="h-px flex-1 bg-emerald-200/80" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700/70">
+                  or register with
+                </span>
+                <div className="h-px flex-1 bg-emerald-200/80" />
               </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                  Password (min 8 chars)
-                </label>
-                <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    required
-                    minLength={8}
-                    value={form.password}
-                    onChange={(e) => setForm({ ...form, password: e.target.value })}
-                    placeholder="••••••••"
-                    className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-10 text-sm outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-600"
-                    aria-label="Toggle password visibility"
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
+              <div className="flex justify-center overflow-hidden">
+                <GoogleLogin
+                  onSuccess={(res) => handleGoogleSignUp(res.credential)}
+                  onError={() => setError('Google Sign-Up popup was closed or failed.')}
+                  theme="outline"
+                  size="large"
+                  text="signup_with"
+                  shape="pill"
+                  width="300"
+                />
               </div>
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:from-emerald-600 hover:to-green-700 disabled:opacity-60"
-              >
-                {submitting ? 'Creating Account...' : 'Register'}
-                {!submitting && <ArrowRight className="h-4 w-4" />}
-              </button>
-            </form>
-
-            <div className="my-5 flex items-center gap-3">
-              <div className="h-px flex-1 bg-emerald-200/80" />
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700/70">
-                or register with
-              </span>
-              <div className="h-px flex-1 bg-emerald-200/80" />
-            </div>
-
-            <div className="flex justify-center overflow-hidden">
-              <GoogleLogin
-                onSuccess={(res) => handleGoogleSignUp(res.credential)}
-                onError={() => setError('Google Sign-Up popup was closed or failed.')}
-                theme="outline"
-                size="large"
-                text="signup_with"
-                shape="pill"
-                width="300"
-              />
-            </div>
-
-            <div className="mt-6 flex items-center justify-between border-t border-emerald-100 pt-4 text-xs text-slate-500">
-              <Link href="/login" className="font-semibold text-slate-700 hover:text-emerald-600">
-                ← Back to Sign In
-              </Link>
-              <Link href="/register" className="font-semibold text-emerald-600 hover:underline">
-                Create Organization →
-              </Link>
-            </div>
+              <div className="mt-6 flex items-center justify-between border-t border-emerald-100 pt-4 text-xs text-slate-500">
+                <Link href="/login" className="font-semibold text-slate-700 hover:text-emerald-600">
+                  ← Back to Sign In
+                </Link>
+                <Link href="/register" className="font-semibold text-emerald-600 hover:underline">
+                  Create Organization →
+                </Link>
+              </div>
             </div>
           </div>
 

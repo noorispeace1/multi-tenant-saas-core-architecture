@@ -124,107 +124,107 @@ export default function LoginPage() {
                 </p>
               </div>
 
-            {error && (
-              <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
-                {error}
-              </div>
-            )}
-
-            {/* Email & Password Form */}
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@organization.com"
-                    className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
-                  />
+              {error && (
+                <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+                  {error}
                 </div>
+              )}
+
+              {/* Email & Password Form */}
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@organization.com"
+                      className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-10 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((v) => !v)}
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-emerald-600"
+                      aria-label="Toggle password visibility"
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:from-emerald-600 hover:to-green-700 disabled:opacity-60"
+                >
+                  {submitting ? 'Signing in...' : 'Sign In'}
+                  {!submitting && <ArrowRight className="h-4 w-4" />}
+                </button>
+              </form>
+
+              {/* Divider */}
+              <div className="my-6 flex items-center gap-3">
+                <div className="h-px flex-1 bg-emerald-200/80" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700/70">
+                  or continue with
+                </span>
+                <div className="h-px flex-1 bg-emerald-200/80" />
               </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                  Password
-                </label>
-                <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500/80" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full rounded-xl border border-emerald-200/80 bg-white/90 py-2.5 pl-10 pr-10 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-emerald-600"
-                    aria-label="Toggle password visibility"
+              {/* Google Sign-In Below Form */}
+              <div className="flex justify-center overflow-hidden">
+                <GoogleLogin
+                  onSuccess={(res) => handleGoogleSuccess(res.credential)}
+                  onError={() => setError('Google Sign-In popup was closed or failed.')}
+                  theme="outline"
+                  size="large"
+                  text="continue_with"
+                  shape="pill"
+                  width="300"
+                />
+              </div>
+
+              <div className="mt-6 border-t border-emerald-100 pt-5">
+                <p className="mb-2.5 text-center text-xs text-slate-600">
+                  New to Softlligence Cloud?
+                </p>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <Link
+                    href="/signup"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-emerald-200 bg-white/90 px-3 py-2.5 text-xs font-semibold text-slate-800 transition hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700"
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
+                    Register
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-emerald-300 bg-emerald-100/75 px-3 py-2.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-200/80"
+                  >
+                    Create Organization
+                  </Link>
                 </div>
               </div>
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:from-emerald-600 hover:to-green-700 disabled:opacity-60"
-              >
-                {submitting ? 'Signing in...' : 'Sign In'}
-                {!submitting && <ArrowRight className="h-4 w-4" />}
-              </button>
-            </form>
-
-            {/* Divider */}
-            <div className="my-6 flex items-center gap-3">
-              <div className="h-px flex-1 bg-emerald-200/80" />
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700/70">
-                or continue with
-              </span>
-              <div className="h-px flex-1 bg-emerald-200/80" />
-            </div>
-
-            {/* Google Sign-In Below Form */}
-            <div className="flex justify-center overflow-hidden">
-              <GoogleLogin
-                onSuccess={(res) => handleGoogleSuccess(res.credential)}
-                onError={() => setError('Google Sign-In popup was closed or failed.')}
-                theme="outline"
-                size="large"
-                text="continue_with"
-                shape="pill"
-                width="300"
-              />
-            </div>
-
-            <div className="mt-6 border-t border-emerald-100 pt-5">
-              <p className="mb-2.5 text-center text-xs text-slate-600">
-                New to Softlligence Cloud?
-              </p>
-              <div className="grid grid-cols-2 gap-2.5">
-                <Link
-                  href="/signup"
-                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-emerald-200 bg-white/90 px-3 py-2.5 text-xs font-semibold text-slate-800 transition hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700"
-                >
-                  Register
-                </Link>
-                <Link
-                  href="/register"
-                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-emerald-300 bg-emerald-100/75 px-3 py-2.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-200/80"
-                >
-                  Create Organization
-                </Link>
-              </div>
-            </div>
             </div>
           </div>
 
