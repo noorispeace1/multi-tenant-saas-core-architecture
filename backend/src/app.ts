@@ -1,0 +1,57 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import cookieParser from 'cookie-parser';
+import rateLimit from 'express-rate-limit';
+import swaggerUi from 'swagger-ui-express';
+import { env } from './config/env';
+import { swaggerSpec } from './config/swagger';
+import { apiRouter } from './routes';
+import { errorHandler, notFoundHandler } from './middlewares/errorHandler';
+
+export const app = express();
+
+// Security & HTTP middleware
+app.use(helmet());
+app.use(
+  cors({
+    origin: env.CORS_ORIGIN.split(',').map((o) => o.trim()),
+    credentials: true,
+  })
+);
+app.use(
+  rateLimit({
+    windowMs: env.RATE_LIMIT_WINDOW_MS,
+    max: env.RATE_LIMIT_MAX_REQUESTS,
+    standardHeaders: true,
+    legacyHeaders: false,
+  })
+);
+app.use(express.json({ limit: '5mb' }));
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));
+
+// Health Check
+app.get('/health', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    status: 'ok',
+    service: 'multi-tenant-saas-core-api',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// Interactive Swagger / OpenAPI Documentation
+app.get('/api-docs.json', (_req, res) => {
+  res.status(200).json(swaggerSpec);
+});
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+// Versioned REST API
+app.use(env.API_PREFIX, apiRouter);
+
+// Centralized Error Handling
+app.use(notFoundHandler);
+app.use(errorHandler);

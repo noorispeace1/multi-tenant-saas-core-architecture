@@ -1,0 +1,173 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// PLATFORM-LEVEL MODELS (SUPER ADMIN MANAGED)
+// ============================================================================
+
+model SubscriptionPlan {
+  id           String   @id @default(cuid())
+  name         String   @unique
+  slug         String   @unique
+  description  String?
+  priceMonthly Int      @default(0) // stored in cents
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  planFeatures PlanFeature[]
+  tenants      Tenant[]
+
+  @@index([slug])
+  @@index([isActive])
+}
+
+model Feature {
+  id          String   @id @default(cuid())
+  key         String   @unique // e.g., "projects", "analytics", "audit_logs", "team_management", "api_keys"
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  planFeatures PlanFeature[]
+
+  @@index([key])
+}
+
+model PlanFeature {
+  id        String   @id @default(cuid())
+  planId    String
+  featureId String
+  isEnabled Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  plan    SubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  feature Feature          @relation(fields: [featureId], references: [id], onDelete: Cascade)
+
+  @@unique([planId, featureId])
+  @@index([planId, isEnabled])
+  @@index([featureId])
+}
+
+model Tenant {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique // used in X-Tenant-Slug header or subdomain
+  planId    String
+  status    String   @default("ACTIVE") // ACTIVE | SUSPENDED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  plan      SubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Restrict)
+  users     User[]
+  projects  Project[]
+  auditLogs AuditLog[]
+  apiKeys   ApiKey[]
+
+  @@index([slug])
+  @@index([planId])
+  @@index([status])
+}
+
+// ============================================================================
+// AUTHENTICATION & USERS
+// ============================================================================
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String? // nullable for Google OAuth-only accounts
+  googleId     String?  @unique
+  avatarUrl    String?
+  fullName     String
+  bio          String?
+  phone        String?
+  jobTitle     String?
+  role         String   @default("TENANT_USER") // SUPER_ADMIN | TENANT_ADMIN | TENANT_USER
+  tenantId     String? // null ONLY for SUPER_ADMIN
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tenant        Tenant?        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  refreshTokens RefreshToken[]
+  projects      Project[]      @relation("ProjectCreator")
+  auditLogs     AuditLog[]
+
+  @@index([tenantId])
+  @@index([tenantId, role])
+  @@index([email])
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ============================================================================
+// TENANT-SCOPED DOMAIN MODELS (STRICT tenantId ISOLATION)
+// ============================================================================
+
+model Project {
+  id          String   @id @default(cuid())
+  tenantId    String
+  createdById String
+  name        String
+  description String?
+  status      String   @default("ACTIVE") // ACTIVE | ARCHIVED | COMPLETED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenant    Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdBy User   @relation("ProjectCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, createdAt])
+  @@index([tenantId, status])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  tenantId  String
+  userId    String?
+  action    String // e.g., "PROJECT_CREATED", "USER_INVITED", "API_KEY_GENERATED"
+  resource  String // e.g., "Project", "User", "ApiKey"
+  metadata  String? // JSON-serialized metadata
+  createdAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, createdAt])
+  @@index([tenantId, action])
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  tenantId   String
+  name       String
+  keyPrefix  String // e.g., "sk_live_a1b2"
+  keyHash    String    @unique
+  isActive   Boolean   @default(true)
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, isActive])
+}
