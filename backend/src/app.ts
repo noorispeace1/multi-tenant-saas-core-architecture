@@ -6,6 +6,7 @@ import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
 import swaggerUi from 'swagger-ui-express';
 import { env } from './config/env';
+import { prisma } from './config/database';
 import { swaggerSpec } from './config/swagger';
 import { apiRouter } from './routes';
 import { errorHandler, notFoundHandler } from './middlewares/errorHandler';
@@ -48,14 +49,26 @@ app.get('/', (_req, res) => {
   });
 });
 
-// Health Check
-app.get('/health', (_req, res) => {
-  res.status(200).json({
-    success: true,
-    status: 'ok',
-    service: 'multi-tenant-saas-core-api',
-    timestamp: new Date().toISOString(),
-  });
+// Health Check (verifies live PostgreSQL connection)
+app.get('/health', async (_req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    res.status(200).json({
+      success: true,
+      status: 'ok',
+      database: 'connected (postgresql)',
+      service: 'multi-tenant-saas-core-api',
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
+    res.status(503).json({
+      success: false,
+      status: 'degraded',
+      database: 'disconnected',
+      error: env.NODE_ENV === 'production' ? 'Database unreachable' : String(err),
+      timestamp: new Date().toISOString(),
+    });
+  }
 });
 
 // Interactive Swagger / OpenAPI Documentation (CDN assets ensure rendering on Vercel Serverless)
