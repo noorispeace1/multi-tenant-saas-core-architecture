@@ -14,6 +14,9 @@ import { errorHandler, notFoundHandler } from './middlewares/errorHandler';
 
 export const app = express();
 
+// Trust Vercel / reverse proxy headers
+app.set('trust proxy', 1);
+
 // Security & HTTP middleware
 app.use(helmet());
 app.use(
@@ -28,6 +31,7 @@ app.use(
     max: env.RATE_LIMIT_MAX_REQUESTS,
     standardHeaders: true,
     legacyHeaders: false,
+    validate: { xForwardedForHeader: false, forwardedHeader: false },
   })
 );
 app.use(express.json({ limit: '5mb' }));
@@ -95,3 +99,5 @@ app.use(env.API_PREFIX, apiRouter);
 // Centralized Error Handling
 app.use(notFoundHandler);
 app.use(errorHandler);
+
+export default app;
