@@ -103,18 +103,26 @@ export default function LoginPage() {
           <div className="overflow-hidden rounded-3xl border border-white/80 bg-white/95 shadow-2xl shadow-slate-900/10 ring-1 ring-slate-900/5 backdrop-blur-md">
             <div className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-violet-500 to-sky-400" />
             <div className="p-6 sm:p-8">
-            {/* Header */}
-            <div className="mb-7">
-              <div className="mb-4">
-                <BrandLogo size="lg" />
+              {/* Header */}
+              <div className="mb-7">
+                <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
+                  <BrandLogo size="md" />
+                  <div className="leading-tight">
+                    <div className="text-base font-bold tracking-tight text-slate-950">
+                      Softlligence Cloud
+                    </div>
+                    <div className="text-[11px] font-medium text-indigo-600">
+                      Trusted Enterprise SaaS · Since 2018
+                    </div>
+                  </div>
+                </div>
+                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+                  Welcome back
+                </h1>
+                <p className="mt-1.5 text-sm text-slate-500">
+                  Enter your credentials to access your organization workspace.
+                </p>
               </div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
-                Welcome back
-              </h1>
-              <p className="mt-1.5 text-sm text-slate-500">
-                Enter your credentials to access your organization workspace.
-              </p>
-            </div>
 
             {error && (
               <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
