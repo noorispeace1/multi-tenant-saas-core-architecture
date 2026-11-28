@@ -29,17 +29,23 @@ export function Footer() {
               </div>
             </div>
             <p className="mt-3.5 max-w-sm text-xs leading-relaxed text-slate-400">
-              Enterprise multi-tenant SaaS infrastructure engineered with strict query-level tenant
-              isolation, dynamic subscription feature gating, JWT RBAC, and Google OAuth 2.0
-              authentication.
+              Trusted by growing organizations worldwide since 2018. Softlligence Technologies
+              delivers secure, dedicated workspaces with enterprise governance, transparent billing,
+              and round-the-clock reliability.
             </p>
             <div className="mt-4 flex flex-wrap gap-1.5">
-              {['Node.js', 'Express.js', 'Prisma ORM', 'Next.js', 'PostgreSQL'].map((tech) => (
+              {[
+                'Trusted Since 2018',
+                'ISO-27001 Aligned',
+                'SOC 2 Ready',
+                'GDPR Compliant',
+                '24/7 Enterprise Support',
+              ].map((badge) => (
                 <span
-                  key={tech}
-                  className="rounded-md bg-slate-900 px-2 py-1 text-[10px] font-medium text-slate-300 ring-1 ring-slate-800"
+                  key={badge}
+                  className="rounded-md bg-slate-900 px-2.5 py-1 text-[10px] font-semibold text-slate-200 ring-1 ring-slate-800"
                 >
-                  {tech}
+                  {badge}
                 </span>
               ))}
             </div>
